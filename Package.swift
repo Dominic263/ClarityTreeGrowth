@@ -1,24 +1,31 @@
-// swift-tools-version: 6.0
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
+// swift-tools-version: 5.9
 import PackageDescription
 
 let package = Package(
     name: "ClarityTreeGrowth",
+    platforms: [
+        .iOS(.v17)
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
         .library(
             name: "ClarityTreeGrowth",
-            targets: ["ClarityTreeGrowth"]),
+            targets: ["ClarityTreeGrowth"]
+        ),
+    ],
+    dependencies: [
+        // We can add TCA later if needed
+        .package(url: "https://github.com/pointfreeco/swift-composable-architecture.git", branch: "main")
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
         .target(
-            name: "ClarityTreeGrowth"),
-        .testTarget(
-            name: "ClarityTreeGrowthTests",
-            dependencies: ["ClarityTreeGrowth"]
+            name: "ClarityTreeGrowth",
+            dependencies: [
+                .product(name: "ComposableArchitecture", package: "swift-composable-architecture")
+            ],
+            resources: [
+                // This will allow us to include image assets
+                .process("Resources")
+            ]
         ),
     ]
 )
