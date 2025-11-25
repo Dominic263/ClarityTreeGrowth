@@ -13,17 +13,14 @@ let package = Package(
         ),
     ],
     dependencies: [
-        // We can add TCA later if needed
-        .package(url: "https://github.com/pointfreeco/swift-composable-architecture.git", branch: "main")
+        // No external dependencies needed (TreeScene + TreeSceneView use only
+        // SwiftUI + SpriteKit + Foundation/UIKit via SpriteKit).
     ],
     targets: [
         .target(
             name: "ClarityTreeGrowth",
-            dependencies: [
-                .product(name: "ComposableArchitecture", package: "swift-composable-architecture")
-            ],
+            dependencies: [],
             resources: [
-                // This will allow us to include image assets
                 .process("Resources")
             ]
         ),
