@@ -73,5 +73,5 @@ public struct TreeSceneView: View {
 // MARK: - Preview
 
 #Preview {
-    TreeSceneView(scaleMultiplier: 1.5)
+    TreeSceneView(scaleMultiplier: 1.4)
 }
